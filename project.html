@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 100px;
+        }
+
+        button {
+            padding: 8px 15px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student Grade Calculator</h2>
+
+    <input type="number" id="sub1" placeholder="Subject 1"><br>
+    <input type="number" id="sub2" placeholder="Subject 2"><br>
+    <input type="number" id="sub3" placeholder="Subject 3"><br>
+
+    <button onclick="calculateGrade()">Calculate</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculateGrade() {
+
+            let s1 = parseInt(document.getElementById("sub1").value);
+            let s2 = parseInt(document.getElementById("sub2").value);
+            let s3 = parseInt(document.getElementById("sub3").value);
+
+            let total = s1 + s2 + s3;
+            let percentage = total / 3;
+            let grade;
+
+            if (percentage >= 90)
+                grade = "A+";
+            else if (percentage >= 75)
+                grade = "A";
+            else if (percentage >= 60)
+                grade = "B";
+            else if (percentage >= 40)
+                grade = "C";
+            else
+                grade = "Fail";
+
+            document.getElementById("result").innerHTML =
+                "Total = " + total +
+                "<br>Percentage = " + percentage.toFixed(2) + "%" +
+                "<br>Grade = " + grade;
+        }
+    </script>
+
+</body>
+</html>
